@@ -1,0 +1,149 @@
+.dept-jit-banner {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 230, 118, 0.25);
+  background: linear-gradient(135deg, rgba(0, 230, 118, 0.08), rgba(255, 193, 7, 0.06));
+}
+
+.dept-jit-banner h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.dept-jit-banner p {
+  margin: 0;
+  color: var(--jit-muted);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.dept-jit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dept-jit-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--jit-muted);
+}
+
+.dept-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.dept-toolbar .search-box {
+  flex: 1;
+  min-width: 200px;
+}
+
+.dept-view-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.dept-view-tabs button {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--jit-border);
+  background: transparent;
+  color: var(--jit-muted);
+  cursor: pointer;
+}
+
+.dept-view-tabs button.active {
+  background: var(--jit-accent);
+  color: #0a0a0f;
+  border-color: var(--jit-accent);
+}
+
+.dept-faculty-block {
+  margin-bottom: 24px;
+}
+
+.dept-faculty-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--jit-border);
+}
+
+.dept-faculty-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.dept-faculty-meta {
+  font-size: 12px;
+  color: var(--jit-muted);
+  margin-top: 4px;
+}
+
+.dept-unit-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.dept-unit-badge.faculty {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.dept-unit-badge.school {
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
+}
+
+.dept-unit-badge.academy {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.dept-program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.dept-program-card {
+  padding: 18px 20px;
+  position: relative;
+}
+
+.dept-program-card .dept-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--jit-accent), var(--jit-gold));
+  border-radius: 12px 12px 0 0;
+}
+
+.dept-offline-hint {
+  font-size: 12px;
+  color: var(--jit-gold);
+  margin-top: 8px;
+}
