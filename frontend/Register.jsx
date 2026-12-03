@@ -116,54 +116,54 @@ export default function Register({ onLogin, onBack, onLoginPage }) {
           <h2>Create account</h2>
           <p className="auth-sub">Fill in your details to get started</p>
 
-          {error && <div className="auth-error">⚠️ {error}</div>}
+          {error && <div className="auth-error" role="alert">{error}</div>}
 
           <form onSubmit={handleSubmit}>
             <div className="auth-grid-2">
               <div className="form-group">
-                <label className="form-label">Full name *</label>
-                <input className="form-control" value={form.name} onChange={(e) => set("name", e.target.value)} required placeholder="Abebe Tadesse" />
+                <label className="form-label" htmlFor="register-name">Full name *</label>
+                <input id="register-name" name="name" autoComplete="name" className="form-control" value={form.name} onChange={(e) => set("name", e.target.value)} required placeholder="Abebe Tadesse" />
               </div>
               <div className="form-group">
-                <label className="form-label">Username *</label>
-                <input className="form-control" value={form.username} onChange={(e) => set("username", e.target.value)} required placeholder="abebe_t" />
+                <label className="form-label" htmlFor="register-username">Username *</label>
+                <input id="register-username" name="username" autoComplete="username" className="form-control" value={form.username} onChange={(e) => set("username", e.target.value)} required placeholder="abebe_t" />
               </div>
             </div>
 
             <div className="form-group">
-              <label className="form-label">Email *</label>
-              <input type="email" className="form-control" value={form.email} onChange={(e) => set("email", e.target.value)} required placeholder="you@jit.edu" />
+              <label className="form-label" htmlFor="register-email">Email *</label>
+              <input id="register-email" name="email" autoComplete="email" type="email" className="form-control" value={form.email} onChange={(e) => set("email", e.target.value)} required placeholder="you@jit.edu" />
             </div>
 
             <div className="auth-grid-2">
               <div className="form-group">
-                <label className="form-label">Password *</label>
-                <input type="password" className="form-control" value={form.password} onChange={(e) => set("password", e.target.value)} required minLength={6} />
+                <label className="form-label" htmlFor="register-password">Password *</label>
+                <input id="register-password" name="password" autoComplete="new-password" type="password" className="form-control" value={form.password} onChange={(e) => set("password", e.target.value)} required minLength={6} />
               </div>
               <div className="form-group">
-                <label className="form-label">Confirm password *</label>
-                <input type="password" className="form-control" value={form.confirm} onChange={(e) => set("confirm", e.target.value)} required />
+                <label className="form-label" htmlFor="register-confirm">Confirm password *</label>
+                <input id="register-confirm" name="confirm" autoComplete="new-password" type="password" className="form-control" value={form.confirm} onChange={(e) => set("confirm", e.target.value)} required />
               </div>
             </div>
 
             <div className="auth-grid-2">
               <div className="form-group">
-                <label className="form-label">Role *</label>
-                <select className="form-control" value={form.role} onChange={(e) => set("role", e.target.value)}>
+                <label className="form-label" htmlFor="register-role">Role *</label>
+                <select id="register-role" name="role" className="form-control" value={form.role} onChange={(e) => set("role", e.target.value)}>
                   <option value="Student">Student</option>
                   <option value="Instructor">Instructor</option>
                 </select>
               </div>
               <div className="form-group">
-                <label className="form-label">Phone (optional)</label>
-                <input className="form-control" value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+251 9xx xxx xxx" />
+                <label className="form-label" htmlFor="register-phone">Phone (optional)</label>
+                <input id="register-phone" name="phone" autoComplete="tel" className="form-control" value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="+251 9xx xxx xxx" />
               </div>
             </div>
 
             <div className="auth-grid-2">
               <div className="form-group">
-                <label className="form-label">Department *</label>
-                <select className="form-control" value={form.department} onChange={(e) => set("department", e.target.value)} required>
+                <label className="form-label" htmlFor="register-department">Department *</label>
+                <select id="register-department" name="department" className="form-control" value={form.department} onChange={(e) => set("department", e.target.value)} required>
                   {deptGroups.map((g) => (
                     <optgroup key={g.label} label={g.label}>
                       {g.departments.map((d) => (
@@ -174,8 +174,8 @@ export default function Register({ onLogin, onBack, onLoginPage }) {
                 </select>
               </div>
               <div className="form-group">
-                <label className="form-label">{form.role === "Student" ? "Student ID (optional)" : "Staff ID (optional)"}</label>
-                <input className="form-control" value={form.student_id} onChange={(e) => set("student_id", e.target.value)} placeholder="e.g. SE/1234/15" />
+                <label className="form-label" htmlFor="register-student_id">{form.role === "Student" ? "Student ID (optional)" : "Staff ID (optional)"}</label>
+                <input id="register-student_id" name="student_id" className="form-control" value={form.student_id} onChange={(e) => set("student_id", e.target.value)} placeholder="e.g. SE/1234/15" />
               </div>
             </div>
 

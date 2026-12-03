@@ -5,6 +5,7 @@ import "./AuthPages.css";
 export default function Login({ onLogin, onBack, onRegister }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -42,23 +43,28 @@ export default function Login({ onLogin, onBack, onRegister }) {
           </div>
 
           <div className="auth-tabs">
-            <button type="button" className="auth-tab active">Sign in</button>
+            <span className="auth-tab active" aria-current="page">Sign in</span>
             <button type="button" className="auth-tab" onClick={onRegister}>Register</button>
           </div>
 
           <h2>Welcome back</h2>
           <p className="auth-sub">Enter your credentials to access JIT CSMS</p>
 
-          {error && <div className="auth-error">⚠️ {error}</div>}
+          {error && <div className="auth-error" role="alert">{error}</div>}
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} aria-busy={loading}>
             <div className="form-group">
-              <label className="form-label">Username</label>
-              <input className="form-control" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" />
+              <label className="form-label" htmlFor="login-username">Username</label>
+              <input id="login-username" name="username" className="form-control" value={username} onChange={(e) => setUsername(e.target.value)} required autoComplete="username" autoCapitalize="none" spellCheck={false} />
             </div>
             <div className="form-group">
-              <label className="form-label">Password</label>
-              <input type="password" className="form-control" placeholder="Enter password" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+              <label className="form-label" htmlFor="login-password">Password</label>
+              <div className="auth-password-field">
+                <input id="login-password" name="password" type={showPassword ? "text" : "password"} className="form-control" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" />
+                <button type="button" aria-controls="login-password" onClick={() => setShowPassword((visible) => !visible)}>
+                  {showPassword ? "Hide password" : "Show password"}
+                </button>
+              </div>
             </div>
             <button type="submit" className="auth-submit" disabled={loading}>
               {loading ? "Signing in…" : "Sign in"}

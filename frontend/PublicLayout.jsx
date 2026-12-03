@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+  const main = useRef(null);
   const links = [
     { id: "home", label: "Home" },
     { id: "about", label: "About" },
@@ -11,11 +13,21 @@ export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
   const handleNav = (target) => {
     onNavigate(target);
     setIsMenuOpen(false);
+    main.current?.focus({ preventScroll: true });
   };
 
   return (
     <div className="marketing-site">
-      <header className="mkt-header">
+      <a className="mkt-skip-link" href="#public-content" onClick={(event) => {
+        event.preventDefault();
+        main.current?.focus();
+      }}>Skip to content</a>
+      <header className="mkt-header" onKeyDown={(event) => {
+        if (event.key === "Escape" && isMenuOpen) {
+          setIsMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}>
         <div className="mkt-header-inner">
           <button type="button" className="mkt-logo" onClick={() => handleNav("home")}>
             <span className="mkt-logo-icon">🎓</span>
@@ -31,6 +43,7 @@ export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
                 key={l.id}
                 type="button"
                 className={`mkt-nav-link ${page === l.id ? "active" : ""}`}
+                aria-current={page === l.id ? "page" : undefined}
                 onClick={() => handleNav(l.id)}
               >
                 {l.label}
@@ -48,9 +61,13 @@ export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
           </div>
 
           <button
+            type="button"
+            ref={menuButton}
             className="mkt-hamburger"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isMenuOpen}
+            aria-controls="public-mobile-menu"
           >
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -60,14 +77,14 @@ export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
           </button>
         </div>
 
-        {isMenuOpen && (
-          <div className="mkt-mobile-menu">
-            <nav className="mkt-mobile-nav">
+          <div className="mkt-mobile-menu" id="public-mobile-menu" hidden={!isMenuOpen}>
+            <nav className="mkt-mobile-nav" aria-label="Main">
               {links.map((l) => (
                 <button
                   key={l.id}
                   type="button"
                   className={`mkt-mobile-link ${page === l.id ? "active" : ""}`}
+                  aria-current={page === l.id ? "page" : undefined}
                   onClick={() => handleNav(l.id)}
                 >
                   {l.label}
@@ -83,10 +100,9 @@ export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
               </div>
             </nav>
           </div>
-        )}
       </header>
 
-      <main className="mkt-main">{children}</main>
+      <main className="mkt-main" id="public-content" ref={main} tabIndex={-1}>{children}</main>
 
       <footer className="mkt-footer">
         <div className="mkt-footer-grid">
@@ -105,7 +121,7 @@ export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
             <ul>
               {links.map((l) => (
                 <li key={l.id}>
-                  <button type="button" onClick={() => onNavigate(l.id)}>{l.label}</button>
+                  <button type="button" onClick={() => handleNav(l.id)}>{l.label}</button>
                 </li>
               ))}
               <li><button type="button" onClick={onSignIn}>Sign in</button></li>
@@ -128,7 +144,7 @@ export default function PublicLayout({ page, onNavigate, onSignIn, children }) {
             <ul>
               <li><a href="mailto:csms@jit.edu">csms@jit.edu</a></li>
               <li>+251 47 111 0000</li>
-              <li><button type="button" onClick={() => onNavigate("contact")}>Send a message</button></li>
+              <li><button type="button" onClick={() => handleNav("contact")}>Send a message</button></li>
             </ul>
           </div>
         </div>

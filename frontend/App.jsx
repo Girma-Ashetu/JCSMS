@@ -64,6 +64,10 @@ export default function App() {
 
   useIdleLogout(() => handleLogout("idle"), !!user);
 
+  useEffect(() => {
+    if (!user) window.scrollTo(0, 0);
+  }, [publicPage, user]);
+
   if (bootstrapping) {
     return (
       <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--jit-bg)", color: "var(--jit-muted)", fontSize: 16 }}>

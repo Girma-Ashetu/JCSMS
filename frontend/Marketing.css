@@ -221,9 +221,39 @@
 
 /* ── Responsive Visibility ── */
 @media (min-width: 769px) {
-  .mkt-hamburger {
+  .mkt-hamburger,
+  .mkt-mobile-menu {
     display: none;
   }
+}
+
+.mkt-skip-link {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  z-index: 201;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: var(--mkt-bg);
+  background: var(--mkt-cyan);
+  transform: translateY(-150%);
+}
+
+.mkt-skip-link:focus {
+  transform: none;
+}
+
+.marketing-site :is(button, a):focus-visible {
+  outline: 2px solid var(--mkt-cyan);
+  outline-offset: 3px;
+}
+
+.mkt-main:focus {
+  outline: none;
+}
+
+.mkt-mobile-menu {
+  max-height: calc(100dvh - 74px);
+  overflow-y: auto;
 }
 
 @media (max-width: 768px) {
