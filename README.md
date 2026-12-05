@@ -50,6 +50,8 @@ cd frontend
 npm install
 ```
 
+The API development command uses Node's built-in watch mode; no separate watcher dependency is required.
+
 ## Run for development
 
 Use two terminals.
