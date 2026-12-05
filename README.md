@@ -6,7 +6,7 @@ The React app is in `frontend`. The API is in `my-jit-csms/backend`. In producti
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 24 LTS recommended (minimum 20.19, or 22.12 on Node 22)
 - MySQL or MariaDB (XAMPP is fine)
 - A modern browser: Chrome, Firefox, or Edge
 

@@ -4,7 +4,13 @@ updates:
     directory: /frontend
     schedule:
       interval: weekly
+    groups:
+      frontend-dependencies:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /my-jit-csms/backend
     schedule:
       interval: weekly
+    groups:
+      backend-dependencies:
+        patterns: ["*"]
